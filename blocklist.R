@@ -1,0 +1,50 @@
+library(dplyr)
+library(readxl)
+library(readr)
+
+load("~/myphd/HATUA_Chapter/bootstrapped/round14/with_site/overall/iss26/20240528_bl_with.RData")
+
+## hospital contact in block 'health', same as chronic_disease, utisymptoms_doctor
+bl[nrow(bl) + 1,] = list("hospital_contact", "site")                 
+bl[nrow(bl) + 1,] = list("hospital_contact", "hospital_level")       
+bl[nrow(bl) + 1,] = list("hospital_contact", "age")                  
+bl[nrow(bl) + 1,] = list("hospital_contact", "gender")               
+bl[nrow(bl) + 1,] = list("hospital_contact", "toilet")               
+bl[nrow(bl) + 1,] = list("hospital_contact", "private_drinkingwater")
+bl[nrow(bl) + 1,] = list("hospital_contact", "private_washingwater") 
+bl[nrow(bl) + 1,] = list("hospital_contact", "protect_drinkingwater")
+bl[nrow(bl) + 1,] = list("hospital_contact", "protect_washingwater")
+
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")                 
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")       
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")                  
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")               
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")               
+bl[nrow(bl) + 1,] = list("drugshop","hospital_contact")
+
+## marital_status in block Socioeconomics, same as education, working_status, deprived_assets
+bl[nrow(bl) + 1,] = list("marital_status", "site")                 
+bl[nrow(bl) + 1,] = list("marital_status", "hospital_level")       
+bl[nrow(bl) + 1,] = list("marital_status", "age")                  
+bl[nrow(bl) + 1,] = list("marital_status", "gender")
+
+
+bl[nrow(bl) + 1,] = list("drugshop","marital_status")                 
+bl[nrow(bl) + 1,] = list("took_ab","marital_status")       
+bl[nrow(bl) + 1,] = list("took_othermed","marital_status")                  
+bl[nrow(bl) + 1,] = list("uti_path","marital_status")
+bl[nrow(bl) + 1,] = list("toilet","marital_status")                 
+bl[nrow(bl) + 1,] = list("private_drinkingwater","marital_status")       
+bl[nrow(bl) + 1,] = list("private_washingwater","marital_status")                  
+bl[nrow(bl) + 1,] = list("protect_drinkingwater","marital_status")
+bl[nrow(bl) + 1,] = list("protect_washingwater","marital_status")                 
+bl[nrow(bl) + 1,] = list("MDR","marital_status")       
+bl[nrow(bl) + 1,] = list("gut_related","marital_status")                  
+bl[nrow(bl) + 1,] = list("heardabout_UTI","marital_status")
+bl[nrow(bl) + 1,] = list("doctor_only","marital_status")                 
+bl[nrow(bl) + 1,] = list("antibiotic_knowledge","marital_status")       
+bl[nrow(bl) + 1,] = list("aware_AMR","marital_status")                  
+bl[nrow(bl) + 1,] = list("misuse_ab","marital_status")
+bl[nrow(bl) + 1,] = list("UTI_stigma","marital_status")
+
+save(bl,file="./202507_bl_with.RData")
